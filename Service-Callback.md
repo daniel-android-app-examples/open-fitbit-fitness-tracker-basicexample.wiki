@@ -13,7 +13,8 @@ private IServiceCallback mServiceCallback = new IServiceCallback.Stub() {
         @Override
         public void onScanCallback(String deviceName, String deviceMacAddress, int rssi) 
                     throws RemoteException {
-            //:
+            //Some how find the device you want to connect with
+            mService.connectBt("Y1-2FC5", "D25C6BA52FC5");
         }
         @Override
         public void onGetDeviceInfo(int version, String macaddress, String vendorCode,

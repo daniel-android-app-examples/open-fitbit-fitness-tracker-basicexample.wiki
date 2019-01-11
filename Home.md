@@ -81,11 +81,35 @@ private IServiceCallback mServiceCallback = new IServiceCallback.Stub() {
         public void onSetIdleTime(int result) throws RemoteException {
             //:
         }
+        @Override
+        public void onSetLanguage(int result) throws RemoteException {
+            //:
+        }
+        @Override
+        public void onSendWeather(int result) throws RemoteException {
+            //:
+        }
+        @Override
+        public void onSetAntiLost(int result) throws RemoteException {
+            //:
+        }
+        @Override
+        public void onSetBloodPressureMode(int result) throws RemoteException {
+            //:
+        }
+        @Override
+        public void onSetGoalStep(int result) throws RemoteException {
+            //:
+        }
+        @Override
+        public void onSetDeviceHeartRateArea(int result) throws RemoteException {
+            //:
+        }
         /**
          * 
          * @param type: type = 1, the phone vibrates and rings
-         *              type = 2 phone photo. Hang up the phone 
-         *              type = 4
+         *              type = 2 phone photo.  
+         *              type = 4 Hang up the phone
          *              type = 5, the bracelet requests weather data from the APP.
          * @throws RemoteException
          */
@@ -154,17 +178,108 @@ private IServiceCallback mServiceCallback = new IServiceCallback.Stub() {
             //:
         }
         /**
-         * @param type: type = 1, the phone vibrates and rings
-         *              type = 2 phone photo. Hang up the phone
-         *              type = 4
-         *              type = 5, the bracelet requests weather data from the APP.
+         *
+         * @param heartrate [Bpm]
+         * @param Systolicpressure [mm Hg]
+         * @param Diastolicpressure [mm Hg]
+         * @param Oxygen
+         * @param Fatiguevalue
          * @throws RemoteException
          */
         @Override
-        public void onGetDeviceAction(int type) throws RemoteException {
+        public void onReceiveSensorData(int heartrate, int Systolicpressure, 
+                      int Diastolicpressure, int Oxygen, int Fatiguevalue) throws RemoteException {
+            //:
+        }
+        /**
+         * Note that after successfully entering the heart rate mode, 
+         * the bracelet will send this message to the mobile app at a certain interval.
+         * @param result: return start\close result
+         * @param timestamp: current wrist timestamp [seconds]
+         * @param heartrate: heart rate value
+         * @param sleepstatus: current sleep state 0x00-0x03, 
+         *                0 no sleep 3 is the best sleep quality, 1 is the worst sleep quality
+         * @throws RemoteException
+         */
+        @Override
+        public void onGetSenserData(int result, long timestamp, int heartrate, int sleepstatus)
+                throws RemoteException {
+            //:
+        }
+        /**
+         *
+         * @param flag: 0: no data or return failure 1: in transmission 2: transfer completed
+         * @param recorddate: time, the format is yyyy-MM-dd HH:mm:ss
+         * @param mode: Sports mode values ​​and corresponding modes:
+         *           0 is not in sport mode
+         *           1 walking mode
+         *           2 running mode
+         *           3 cycling mode
+         *           4 climbing mode
+         *           5 swimming mode
+         * @param value: value, in walking, running and climbing mode mode,
+         *             OO, PP high 4 digits, for this minute step, 
+         *             in other modes, calories, calories example: 86 kcal
+         * @throws RemoteException
+         */
+        @Override
+        public void onGetMultipleSportData(int flag, String recorddate,int mode, int value)
+                throws RemoteException {
+            //:
+        }
+        /**
+         * Callback
+         * @param type: 1: heart rate 2: blood pressure oximetry
+         * @param state:1: open 0: off
+         * @throws RemoteException
+         */
+        @Override
+        public void onSensorStateChange(int type, int state)
+                throws RemoteException {
+            //:
+        }
+        /**
+         * @param mode: current sport mode, 0 is not in multi-sport mode
+         * @param recorddate: time, the format is yyyy-MM-dd HH:mm:ss
+         * @param step: current steps value in walking, running, climbing mode, invalid in other modes
+         * @param cal: current calorie value [Kcal]
+         * @throws RemoteException
+         */
+        @Override
+        public void onReadCurrentSportData(int mode, String recorddate, int step,
+                                           int cal) throws RemoteException {
             //:
         }
 
-
+        /**
+         * NOT WELL-DOCUMENTED -----
+         * @param result: result =1 success, result = 0 failed
+         * @param results: []List: List of function switches true or false.         *
+         *          [] Whether to open the WeChat motion function, non-zero, open
+         *          [] Whether to open the metric system, not 0, open
+         *          [] Whether to open the weather forecast
+         *          [] Whether to open 12 hours, 24 hours switch
+         *          [] Whether to open the anti-lost option
+         *          [] Whether to open the blood pressure option, 
+         *              turn on the blood pressure, blood oxygen and fatigue are turned on
+         *          [] Whether to turn on the heart rate option
+         *          [] Whether to turn on the sleep time setting option
+         *          [] Whether to open the sunrise sunset time display function
+         *          [] Is there an ECG function?
+         *          [] Is there a temperature detection function?
+         *          [] Is there a call rejection feature?
+         *          [] Does the bracelet have GPS function?
+         *          [] Whether with walking mode
+         *          [] Whether with running mode
+         *          [] Whether there is cycling mode
+         *          [] Whether with mountaineering mode
+         *          [] Whether with swimming mode
+         *          [] Whether with heart rate interval setting function
+         * @throws RemoteException
+         */
+        @Override
+        public void onGetBandFunction(int result,boolean[] results) throws RemoteException {
+            //:
+        }
 }
 ```

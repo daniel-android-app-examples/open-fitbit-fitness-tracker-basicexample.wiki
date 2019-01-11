@@ -1,6 +1,12 @@
 Welcome to the open-fitbit-fitness-tracker-basicexample wiki!
 ```java
 private IServiceCallback mServiceCallback = new IServiceCallback.Stub() {
+        /**
+         * @param state: 0: not connected
+         *               1: in the connection
+         *               2: Connected
+         * @throws RemoteException
+         */
         @Override
         public void onConnectStateChanged(int state) throws RemoteException {
             //:

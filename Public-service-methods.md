@@ -30,6 +30,8 @@ mService.setNotify(System.currentTimeMillis()+"",type, notifyTitle, notifyConten
 
 /*Set the device time. The SDK will be sent the time when it is connected.*/
 int result = mService.setDeviceTime();
+/*Set 12, 24 hour system 0: 24h, 1: 12h*/
+int result = mService.setHourFormat(int hourFormat);
 int result = mService.sendVibrationSignal(int times);
 /*Time reminder length (seconds) start hour, minute, end hour, minute*/
 int result = mService.setIdleTime(int time,
@@ -49,6 +51,13 @@ int result = mService.setSleepTime(int startHourDayTime,
                                    int endMinuteNightTime);
 /*Callback: onGetCurSportData*/
 int result = mService.getCurSportData();
+/*
+    enable: true Start the real-time heart rate measurement mode.
+            false Turn it off
+    time: The maximum time the heart rate is turned on [seconds]
+Callback: onGetSenserData
+*/
+int result = mService.setHeartRateMode(boolean enable,int time);
 /*Callback: onGetDeviceBatery*/
 int result = mService.getDeviceBatery();
 /*Callback: onGetDeviceInfo*/

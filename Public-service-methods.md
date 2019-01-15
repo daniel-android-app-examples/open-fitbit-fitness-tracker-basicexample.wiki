@@ -87,7 +87,7 @@ int result = mService.getDeviceInfo();
 int result = mService.getBandFunction()
 ```
 
-### UserProfile
+###### UserProfile
 ```java
 private int stepGoal;	// Step goal
 private int height; 	/* Height (cm) (step size is calculated by 

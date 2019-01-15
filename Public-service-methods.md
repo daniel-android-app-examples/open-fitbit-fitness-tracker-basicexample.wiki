@@ -88,6 +88,7 @@ int result = mService.getBandFunction()
 ```
 
 #### UserProfile
+Personal information
 ```java
 private int stepGoal;	// Step goal
 private int height; 	/* Height (cm) (step size is calculated by 
@@ -110,6 +111,7 @@ private int age;        // The age is up to 127 years old
 UserProfile userProfile = new UserProfile(10000, 170, 60, 50, 0, 1, 24);
 ```
 #### DeviceProfile
+Device properties
 ```java
 private boolean enableLight = false;    //Raise the hand to set the screen
 private boolean enableVibrate = false;	// Vibration setting
@@ -122,6 +124,9 @@ private int quiteEndMin = 0;		// Do not disturb mode end minutes
 DeviceProfile deviceProfile = new DeviceProfile(true, true, false, 20, 08, 00, 00);
 ```
 #### AlarmInfoItem 
+Alarmlist maximum support 5
+ 1-4：Regular alarm clock
+ 5：Sedentary alarm clock
 ```java
 private long alarm_id;    //Alarm clock number (value 0 to 4) can set 5 alarm clocks
 private int enableType;   //Alarm clock enable setting, 0 is Disable; 
@@ -147,6 +152,7 @@ AlarmInfoItem item = new AlarmInfoItem(1, 1, 1, 11, 1, 1, 1, 1, 1, 1, 1, "To sle
 lAlarmInfo.add(item);
 ```
 #### Weather 
+Weather parameter
 ```java
 //Local time such as (System.currentTimeMillis()/1000)
 private int timestamp = (int) (System.currentTimeMillis()/1000); 
@@ -166,18 +172,12 @@ private int CurT = 0; // Current temperature -127 to 127
 Weather weather = new Weather(timestamp,300, 400, 7, 28, 2, 0, 0, 0, -20);
 ```
 #### BleClientOption
+Pass only the objects that need to be set currently, others can be emptied
 ```java
-private UserProfile userProfile;	// Personal information
-private DeviceProfile deviceProfile;	// Device properties
-private List<AlarmInfoItem> itemsTimer;	// Alarmlist maximum support 5
-					//1-4：Regular alarm clock
-					//5：Sedentary alarm clock
-private Weather weather;		// Weather parameter
-/*
-BleClientOption: Pass only the objects that need to be set currently, 
-others can be emptied
-*/
-BleClientOption opt = new BleClientOption(userProfile, deviceProfile, lAlarmInfo, weather);
+BleClientOption opt = new BleClientOption(userProfile, 
+                                          deviceProfile, 
+                                          lAlarmInfo, 
+                                          weather);
 
 result = mService.setOption(opt);
 result = mService.sendWeather();

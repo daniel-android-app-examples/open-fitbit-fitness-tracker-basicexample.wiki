@@ -143,7 +143,7 @@ private boolean isSingle = false; // Single alarm clock sign. 0 is Disable; 1 is
                                   // Alarm clock content
 //Ex: 
 ArrayList<AlarmInfoItem> lAlarmInfo = new ArrayList<AlarmInfoItem>();
-AlarmInfoItem item = new AlarmInfoItem(1, 1, 1, 11, 1, 1, 1, 1, 1, 1, 1, "To sleep ",false);
+AlarmInfoItem item = new AlarmInfoItem(1, 1, 1, 11, 1, 1, 1, 1, 1, 1, 1, "To sleep",false);
 lAlarmInfo.add(item);
 ```
 #### Weather 

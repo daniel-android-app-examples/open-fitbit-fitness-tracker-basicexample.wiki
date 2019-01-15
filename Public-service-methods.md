@@ -148,7 +148,8 @@ lAlarmInfo.add(item);
 ```
 #### Weather 
 ```java
-private int timestamp = 0; //Local time such as (System.currentTimeMillis()/1000)
+//Local time such as (System.currentTimeMillis()/1000)
+private int timestamp = (int) (System.currentTimeMillis()/1000); 
 private int DaytimeWeather = 0; // Daytime weather code
 private int Eveningweather = 0; // Night weather code
 private int lowestT = 0;    // Minimum temperature -127 to 127
@@ -161,5 +162,5 @@ private int AQI = 0;  // Air quality index AQI, if there is no AQI in the local,
                       //0, PP is the lowest byte, and QQ is the highest byte.
 private int CurT = 0; // Current temperature -127 to 127
 //Ex: 
-Weather weather = new Weather((int) (System.currentTimeMillis()/1000),300, 400, 7, 28, 2, 0, 0, 0, -20);
+Weather weather = new Weather(timestamp,300, 400, 7, 28, 2, 0, 0, 0, -20);
 ```

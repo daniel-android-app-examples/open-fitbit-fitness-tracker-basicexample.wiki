@@ -7,6 +7,13 @@ boolean isConnected = mService.isConnectBt();
 int authorize = mService.isAuthrize();
 String curMac = mService.getConnectedDevice();
 
+/**
+    Push the identification with a random number id.
+    Push type: phone = 0, SMS = 1, WeChat = 2, qq = 3, 
+               facebook = 4, skype = 5, twitter = 6, 
+               what_is_app = 7, LINE=8, TALK=9
+     Push title push content
+*/
 mService.setNotify(System.currentTimeMillis()+"",type, name, content);
 ```
 

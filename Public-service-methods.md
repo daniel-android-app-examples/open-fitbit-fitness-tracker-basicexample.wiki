@@ -14,7 +14,7 @@ String curMac = mService.getConnectedDevice();
                what_is_app = 7, LINE=8, TALK=9
      Push title push content
 */
-mService.setNotify(System.currentTimeMillis()+"",type, name, content);
+mService.setNotify(System.currentTimeMillis()+"",type, notifyTitle, notifyContent);
 ```
 
 # UserProfile

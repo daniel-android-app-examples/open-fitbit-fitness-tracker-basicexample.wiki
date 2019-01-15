@@ -8,6 +8,18 @@ int authorize = mService.isAuthrize();
 String curMac = mService.getConnectedDevice();
 
 /*
+Type: 
+    1, OTA firmware upgrade command: APP initiates firmware upgrade 
+       command to the bracelet. At this time, the bracelet will 
+       disconnect and enter upgrade mode. The phone needs to wait for 25 seconds, 
+       reconnect the bracelet, and start upgrading.
+    2, low power consumption 
+    3, restart the bracelet 
+    4, reset the data, delete the data:
+    // Restart the command, currently found no use, temporarily deleted:
+*/
+int mService.setDeviceMode(int type);
+/*
     Push the identification with a random number id.
     Push type: phone = 0, SMS = 1, WeChat = 2, qq = 3, 
                facebook = 4, skype = 5, twitter = 6, 
@@ -26,10 +38,21 @@ int result = mService.setIdleTime(int time,
                                   int endHour,
                                   int endMinute);
 
+
+int result = mService.setSleepTime(int startHourDayTime,
+                                   int startMinuteDayTime,
+                                   int endHourDayTime,
+                                   int endMinuteDayTime,
+                                   int startHourNightTime,
+                                   int startMinuteNightTime,
+                                   int endHourNightTime,
+                                   int endMinuteNightTime);
 /*Callback: onGetCurSportData*/
 int result = mService.getCurSportData();
 /*Callback: onGetDeviceBatery*/
 int result = mService.getDeviceBatery();
+/*Callback: onGetDeviceInfo*/
+int result = mService.getDeviceInfo();
 ```
 
 # UserProfile

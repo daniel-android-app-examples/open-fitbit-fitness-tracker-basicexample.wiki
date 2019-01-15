@@ -20,7 +20,11 @@ mService.setNotify(System.currentTimeMillis()+"",type, notifyTitle, notifyConten
 int result = mService.setDeviceTime();
 int result = mService.sendVibrationSignal(int times);
 /*Time reminder length (seconds) start hour, minute, end hour, minute*/
-int result = mService.setIdleTime(int time,int startHour,int startMinute,int endHour,int endMinute);
+int result = mService.setIdleTime(int time,
+                                  int startHour,
+                                  int startMinute,
+                                  int endHour,
+                                  int endMinute);
 
 /*Callback: onGetCurSportData*/
 int result = mService.getCurSportData();

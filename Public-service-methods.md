@@ -108,5 +108,15 @@ private int gender; 	// Gender, 0: female, 1: male
 private int age;        // The age is up to 127 years old
 //Ex: 
 UserProfile userProfile = new UserProfile(10000, 170, 60, 50, 0, 1, 24);
-
 ```
+#### DeviceProfile
+```java
+private boolean enableLight = false;    //Raise the hand to set the screen
+private boolean enableVibrate = false;	// Vibration setting
+private boolean enableQuite = false;	// Do not disturb mode
+private int quiteStartHour = 0;		// Do not disturb mode start hour
+private int quiteEndHour = 0;		// Do not disturb mode end hour
+private int quiteStartMin = 0;		// Do not disturb mode start minutes
+private int quiteEndMin = 0;		// Do not disturb mode end minutes
+//Ex: 
+DeviceProfile deviceProfile = new DeviceProfile(true, true, false, 20, 08, 00, 00);

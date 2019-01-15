@@ -10,7 +10,7 @@ String curMac = mService.getConnectedDevice();
 mService.setNotify(System.currentTimeMillis()+"",type, name, content);
 ```
 
-#UserProfile
+# UserProfile
 ```java
 private int stepGoal;	// Step goal
 private int height; 	/* Height (cm) (step size is calculated by 

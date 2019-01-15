@@ -16,9 +16,13 @@ String curMac = mService.getConnectedDevice();
 */
 mService.setNotify(System.currentTimeMillis()+"",type, notifyTitle, notifyContent);
 
-/*Set the device time. The SDK will be sent it when it is connected.*/
+/*Set the device time. The SDK will be sent the time when it is connected.*/
 int result = mService.setDeviceTime();
+int result = mService.sendVibrationSignal(int times);
+/*Time reminder length (seconds) start hour, minute, end hour, minute*/
+int result = mService.setIdleTime(int time,int startHour,int startMinute,int endHour,int endMinute);
 
+/*Callback: onGetCurSportData*/
 int result = mService.getCurSportData();
 ```
 

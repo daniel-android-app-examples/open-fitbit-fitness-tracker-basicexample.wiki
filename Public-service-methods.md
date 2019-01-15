@@ -18,6 +18,8 @@ mService.setNotify(System.currentTimeMillis()+"",type, notifyTitle, notifyConten
 
 /*Set the device time. The SDK will be sent it when it is connected.*/
 int result = mService.setDeviceTime();
+
+int result = mService.getCurSportData();
 ```
 
 # UserProfile

@@ -29,4 +29,7 @@ private int unit;  	/* Unit mode, 0: Metric, 1: Imperial (this metric
                         */
 private int gender; 	// Gender, 0: female, 1: male
 private int age;        // The age is up to 127 years old
+//Ex: 
+UserProfile userProfile = new UserProfile(10000, 170, 60, 50, 0, 1, 24);
+
 ```

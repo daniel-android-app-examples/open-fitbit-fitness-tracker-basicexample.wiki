@@ -145,3 +145,21 @@ private boolean isSingle = false; // Single alarm clock sign. 0 is Disable; 1 is
 ArrayList<AlarmInfoItem> lAlarmInfo = new ArrayList<AlarmInfoItem>();
 AlarmInfoItem item = new AlarmInfoItem(1, 1, 1, 11, 1, 1, 1, 1, 1, 1, 1, "To sleep ",false);
 lAlarmInfo.add(item);
+```
+#### Weather 
+```java
+private int timestamp = 0; //Local time such as (System.currentTimeMillis()/1000)
+private int DaytimeWeather = 0; // Daytime weather code
+private int Eveningweather = 0; // Night weather code
+private int lowestT = 0;    // Minimum temperature -127 to 127
+private int hightestT = 0;  // Maximum temperature -127 to 127
+private int airQuality = 0; //Air quality 0-6 Excellent, good, mild pollution, moderate 
+                            //pollution, heavy pollution, serious pollution
+private int PM25 = 0; // PM2.5, if there is no PM2.5 in the local, this value is 0
+private int UV = 0;   //UV
+private int AQI = 0;  // Air quality index AQI, if there is no AQI in the local, this value is 
+                      //0, PP is the lowest byte, and QQ is the highest byte.
+private int CurT = 0; // Current temperature -127 to 127
+//Ex: 
+Weather weather = new Weather((int) (System.currentTimeMillis()/1000),300, 400, 7, 28, 2, 0, 0, 0, -20);
+```

@@ -120,3 +120,28 @@ private int quiteStartMin = 0;		// Do not disturb mode start minutes
 private int quiteEndMin = 0;		// Do not disturb mode end minutes
 //Ex: 
 DeviceProfile deviceProfile = new DeviceProfile(true, true, false, 20, 08, 00, 00);
+```
+#### AlarmInfoItem 
+```java
+private long alarm_id;    //Alarm clock number (value 0 to 4) can set 5 alarm clocks
+private int enableType;   //Alarm clock enable setting, 0 is Disable; 
+                          //1 is Enable sleeping alarm clock
+			  //2 is Enable other alarm clock
+private int hour;         // The hour part of the alarm time (24-hour clock)
+private int minute;       // Minute part of the alarm time
+private int enableMonday; //The alarm clock is enabled on Monday. 0 is Disable; 1 is Enable
+private int enableTuesday; 
+private int enableWednesday; 
+private int enableThursday; 
+private int enableFriday; 
+private int enableSaturday; 
+private int enableSunday; 
+private boolean isSingle = false; // Single alarm clock sign. 0 is Disable; 1 is Enable. 
+                                  //When the single alarm flag is Enable, the above enable 
+                                  //is invalid, and the alarm is deleted after the alarm 
+                                  //is valid once. private String content;  
+                                  // Alarm clock content
+//Ex: 
+ArrayList<AlarmInfoItem> lAlarmInfo = new ArrayList<AlarmInfoItem>();
+AlarmInfoItem item = new AlarmInfoItem(1, 1, 1, 11, 1, 1, 1, 1, 1, 1, 1, "To sleep ",false);
+lAlarmInfo.add(item);

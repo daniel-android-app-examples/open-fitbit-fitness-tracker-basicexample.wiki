@@ -30,6 +30,7 @@ mService.setNotify(System.currentTimeMillis()+"",type, notifyTitle, notifyConten
 
 /*Set the device time. The SDK will be sent the time when it is connected.*/
 int result = mService.setDeviceTime();
+int result = mService.setLanguage()
 /*Set 12, 24 hour system 0: 24h, 1: 12h*/
 int result = mService.setHourFormat(int hourFormat);
 int result = mService.sendVibrationSignal(int times);
@@ -49,6 +50,26 @@ int result = mService.setSleepTime(int startHourDayTime,
                                    int startMinuteNightTime,
                                    int endHourNightTime,
                                    int endMinuteNightTime);
+/*At the beginning of the heart rate, the time interval for opening the heart rate
+  is divided into units. The time for continuously turning on the heart rate is
+  divided into units.
+  Currently, the default interval is 15 minutes, and the interval is 2 minutes.
+*/
+int result = mService.setAutoHeartMode(boolean enable,
+                                       int startHour,
+                                       int startMinute,
+                                       int endHour,
+                                       int endMinute,
+                                       int interval, 
+                                       int duration);
+/*
+Type 1: Get detailed sports information for the day, range 0-27
+        (for example, 0: day, 1: previous day)
+Type 2: Get detailed heart rate data for the day, range 0-1
+        (0: same day, 1: previous day)
+Callback: onGetDataByDay, onGetDataByDayEnd
+*/
+int result = mService.getDataByDay(1, day);
 /*Callback: onGetCurSportData*/
 int result = mService.getCurSportData();
 /*
@@ -62,9 +83,11 @@ int result = mService.setHeartRateMode(boolean enable,int time);
 int result = mService.getDeviceBatery();
 /*Callback: onGetDeviceInfo*/
 int result = mService.getDeviceInfo();
+/*Callback: onGetBandFunction*/
+int result = mService.getBandFunction()
 ```
 
-# UserProfile
+### UserProfile
 ```java
 private int stepGoal;	// Step goal
 private int height; 	/* Height (cm) (step size is calculated by 

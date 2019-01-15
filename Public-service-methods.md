@@ -165,3 +165,23 @@ private int CurT = 0; // Current temperature -127 to 127
 //Ex: 
 Weather weather = new Weather(timestamp,300, 400, 7, 28, 2, 0, 0, 0, -20);
 ```
+#### BleClientOption
+```java
+private UserProfile userProfile;	// Personal information
+private DeviceProfile deviceProfile;	// Device properties
+private List<AlarmInfoItem> itemsTimer;	// Alarmlist maximum support 5
+					//1-4：Regular alarm clock
+					//5：Sedentary alarm clock
+private Weather weather;		// Weather parameter
+/*
+BleClientOption: Pass only the objects that need to be set currently, 
+others can be emptied
+*/
+BleClientOption opt = new BleClientOption(userProfile, deviceProfile, lAlarmInfo, weather);
+
+result = mService.setOption(opt);
+result = mService.sendWeather();
+result = mService.setDeviceInfo();
+result = mService.setUserInfo();
+result = mService.setAlarm();
+

@@ -11,7 +11,7 @@
             mService = IRemoteService.Stub.asInterface(service);
             try {
                 //mService.openSDKLog(true);
-                mService.registerCallback(``` mServiceCallback ```java);
+                mService.registerCallback(mServiceCallback);
             } catch (RemoteException e) {
                 e.printStackTrace();
             }

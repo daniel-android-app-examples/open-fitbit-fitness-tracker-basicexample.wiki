@@ -34,6 +34,20 @@ int result = mService.setLanguage()
 /*Set 12, 24 hour system 0: 24h, 1: 12h*/
 int result = mService.setHourFormat(int hourFormat);
 int result = mService.sendVibrationSignal(int times);
+int result = mService.setGoalStep(int step);
+/*
+Enable, heart rate interval 
+Max: maximum heart rate
+Min: Minimum heart rate
+After the heart rate interval is enable, the bracelet will vibrate if the current 
+heart rate is not in between the range.
+*/
+int result = mService.setDeviceHeartRateArea(boolean enable,int max ,int min);
+/*
+True: Turn on the anti-lost reminder. The bracelet vibrates after connection lost
+False: default. Disconnect the phone without vibration, the bracelet won't vibrate
+*/
+int result = mService.setAntiLost(boolean enable);
 /*Time reminder length (seconds) start hour, minute, end hour, minute*/
 int result = mService.setIdleTime(int time,
                                   int startHour,
@@ -69,7 +83,7 @@ Type 2: Get detailed heart rate data for the day, range 0-1
         (0: same day, 1: previous day)
 Callback: onGetDataByDay, onGetDataByDayEnd
 */
-int result = mService.getDataByDay(1, day);
+int result = mService.getDataByDay(int type, int day);
 /*Callback: onGetCurSportData*/
 int result = mService.getCurSportData();
 /*
@@ -79,6 +93,14 @@ int result = mService.getCurSportData();
 Callback: onGetSenserData
 */
 int result = mService.setHeartRateMode(boolean enable,int time);
+/*Day[0-7]: indicates the data of which day,
+       0 means today, 1 means yesterday, 2 means the data two days ago, and so on, ....
+       6 means the data sixth days ago, for a total of seven days;
+Callback: onGetMultipleSportData
+*/
+int result = mService.getMultipleSportData(int day);
+/*Callback: onSetBloodPressureMode, onReceiveSensorData*/
+int result = mService.setBloodPressureMode(boolean enable);
 /*Callback: onGetDeviceBatery*/
 int result = mService.getDeviceBatery();
 /*Callback: onGetDeviceInfo*/

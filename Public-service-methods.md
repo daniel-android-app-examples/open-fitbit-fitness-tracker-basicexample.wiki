@@ -13,12 +13,19 @@ mService.setNotify(System.currentTimeMillis()+"",type, name, content);
 #UserProfile
 ```java
 private int stepGoal;	// Step goal
-private int height; 	// Height (cm) (step size is calculated by //height and step size formula
-private int weight; 	// Body weight (Kg) Calories are calculated //from distance and weight formulas. 
-private int stride; 	// Step size (cm) is temporarily unused, //reserved
-private int unit;  	/* Unit mode, 0: Metric, 1: Imperial (this metric system also determines the distance between 
-                           the bracelet and the app. Whether the temperature is metric or not, the metric system, 
-                           the distance display unit is KM, and the English distance display unit is MILE)
+private int height; 	/* Height (cm) (step size is calculated by 
+                           height and step size formula
+                        */
+private int weight; 	/* Body weight (Kg) Calories are calculated 
+                           from distance and weight formulas. 
+                        */
+private int stride; 	// Step size (cm) is temporarily unused, reserved
+private int unit;  	/* Unit mode, 0: Metric, 1: Imperial (this metric 
+                           system also determines the distance between 
+                           the bracelet and the app. Whether the temperature 
+                           is metric or not, the metric system, 
+                           the distance display unit is KM, and the English distance 
+                           display unit is MILE)
                         */
 private int gender; 	// Gender, 0: female, 1: male
 private int age;        // The age is up to 127 years old

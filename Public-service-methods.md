@@ -15,6 +15,9 @@ String curMac = mService.getConnectedDevice();
      Push title push content
 */
 mService.setNotify(System.currentTimeMillis()+"",type, notifyTitle, notifyContent);
+
+/*Set the device time. The SDK will be sent it when it is connected.*/
+int result = mService.setDeviceTime();
 ```
 
 # UserProfile

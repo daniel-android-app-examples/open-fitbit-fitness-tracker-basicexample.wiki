@@ -28,6 +28,8 @@ int result = mService.setIdleTime(int time,
 
 /*Callback: onGetCurSportData*/
 int result = mService.getCurSportData();
+/*Callback: onGetDeviceBatery*/
+int result = mService.getDeviceBatery();
 ```
 
 # UserProfile
